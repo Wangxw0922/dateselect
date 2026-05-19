@@ -1,6 +1,6 @@
 # DateSelect
 
-从项目里的 Vue `DatePicker.vue` 提取出来的原生 JS 日期选择器。无需 Vue、Element Plus 或其他依赖，只要引入 `dateselect.js` 即可使用。
+无需 Vue、Element Plus 或其他依赖，只要引入 `dateselect.js` 即可使用。
 
 ## 文件
 
@@ -198,8 +198,3 @@ DateSelect.create("#datetime", {
 - 库会把目标 `input` 改成 `type="hidden"`，选中的值仍会写入该 input，表单提交可正常带上值。
 - 移动端宽度小于 `768px` 时自动切换为底部弹层。
 - `range` 写入 input 的显示值格式为 `开始日期 至 结束日期`，回调拿到的是数组。
-  # dateselect
-  
-  # dateselect
-  
-  
