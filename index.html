@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DateSelect 演示</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", sans-serif;
+      background: #f6f7fb;
+      color: #111827;
+    }
+
+    .page {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 40px 20px;
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: 28px;
+      letter-spacing: 0;
+    }
+
+    .intro {
+      margin: 0 0 28px;
+      color: #6b7280;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .field {
+      background: #fff;
+      border: 1px solid #e5e7eb;
+      border-radius: 8px;
+      padding: 16px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 8px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .output {
+      margin-top: 24px;
+      background: #111827;
+      color: #e5e7eb;
+      border-radius: 8px;
+      padding: 16px;
+      font-size: 13px;
+      line-height: 1.7;
+      white-space: pre-wrap;
+    }
+
+    @media (max-width: 720px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+
+      .page {
+        padding: 24px 14px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <main class="page">
+    <h1>DateSelect 演示</h1>
+    <p class="intro">引入一个 JS 文件即可使用，支持日期、日期时间、日期范围和月份。</p>
+
+    <section class="grid">
+      <div class="field">
+        <label for="date">日期</label>
+        <input id="date" data-dateselect data-type="date" data-placeholder="选择日期" value="2026-05-19">
+      </div>
+      <div class="field">
+        <label for="datetime">日期时间</label>
+        <input id="datetime" data-dateselect data-type="datetime" data-placeholder="选择日期时间"
+               data-format="YYYY年MM月DD日 HH:mm" data-value-format="YYYY-MM-DD HH:mm:ss"
+               data-time-step="10" data-theme-primary="#2563eb" data-theme-primary-soft="#eff6ff">
+      </div>
+      <div class="field">
+        <label for="range">日期范围</label>
+        <input id="range" data-dateselect data-type="range" data-placeholder="选择日期范围" value="2026-05-01,2026-05-19">
+      </div>
+      <div class="field">
+        <label for="month">月份</label>
+        <input id="month" data-dateselect data-type="month" data-placeholder="选择月份" value="2026-05">
+      </div>
+    </section>
+
+    <pre id="output" class="output"></pre>
+  </main>
+
+  <script src="./dateselect.js"></script>
+  <script>
+    var output = document.getElementById("output");
+    var values = { date: "2026-05-19", datetime: "", range: ["2026-05-01", "2026-05-19"], month: "2026-05" };
+
+    function updateOutput() {
+      output.textContent = JSON.stringify(values, null, 2);
+    }
+
+    DateSelect.init({
+      onChange: function (value, instance) {
+        values[instance.input.id] = value;
+        updateOutput();
+      }
+    });
+
+    updateOutput();
+  </script>
+</body>
+
+</html>
